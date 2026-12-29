@@ -76,12 +76,19 @@
     </section>
 
     <!-- 7. RSVP -->
-    <!-- <section class="rsvp-section">
+    <section class="rsvp-section">
       <p class="rsvp-text">
         Пожалуйста, подтвердите свое присутствие до 8.04.2027, отписав нам в личные сообщения или заполнив анкету:
-
       </p>
-      <form id="rsvp-form" class="rsvp-form" method="post" action="api/rsvp.php">
+    
+      <form id="rsvp-form" class="rsvp-form" method="POST" action="https://api.web3forms.com/submit">
+        <!-- Ключ Web3Forms: получите на https://web3forms.com, вставьте сюда -->
+        <input type="hidden" name="access_key" value="9d3bddb7-9da6-4c0d-bdbb-509ed18f0f75">
+        <!-- Тема письма (необязательно) -->
+        <input type="hidden" name="subject" value="Новый ответ на свадебное приглашение">
+        <!-- Honeypot для защиты от спама (не показывается пользователю) -->
+        <input type="checkbox" name="botcheck" style="display:none;">
+    
         <input type="text" name="name" placeholder="Ваше имя" required>
         <select name="attending" required>
           <option value="">Придёте?</option>
@@ -92,13 +99,14 @@
         <textarea name="comment" rows="2" placeholder="Предпочтения по напиткам (необязательно)"></textarea>
         <button type="submit">Отправить</button>
       </form>
+    
       <p id="rsvp-status" class="rsvp-status"></p>
-    </section> -->
+    </section>
 
     <!-- 8. Карта -->
-    <!-- <section class="map-section">
-            <div id="yandex-map" class="yandex-map"></div>
-        </section> -->
+    <section class="map-section">
+      <div id="yandex-map" class="yandex-map"></div>
+    </section>
 
     <p class="wedding-date">С нетерпением ждем встречи!</p>
     <p class="wedding-date">💜 Данис и Ангелина 💜</p>
@@ -112,7 +120,7 @@
   <script src="assets/js/countdown.js"></script>
   <script src="assets/js/roadmap.js"></script>
   <script src="assets/js/palette.js"></script>
-  <!-- <script src="assets/js/map.js"></script> -->
+  <script src="assets/js/map.js"></script>
   <script src="assets/js/rsvp.js"></script>
   <script src="assets/js/envelope.js"></script>
 </body>

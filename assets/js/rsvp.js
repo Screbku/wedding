@@ -12,24 +12,24 @@
 
     const formData = new FormData(form);
 
-    // fetch("api/rsvp.php", { method: "POST", body: formData })
-    //   .then(function (res) { return res.json(); })
-    //   .then(function (data) {
-    //     if (data.ok) {
-    //       status.textContent = "Спасибо! Ваш ответ получен.";
-    //       status.classList.add("rsvp-status--ok");
-    //       form.reset();
-    //     } else {
-    //       status.textContent = data.error || "Ошибка отправки";
-    //       status.classList.add("rsvp-status--err");
-    //     }
-    //   })
-    //   .catch(function () {
-    //     status.textContent = "Ошибка сети. Попробуйте ещё раз.";
-    //     status.classList.add("rsvp-status--err");
-    //   })
-    //   .finally(function () {
-    //     btn.disabled = false;
-    //   });
+    fetch("https://api.web3forms.com/submit", { method: "POST", body: formData })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data.success) {
+          status.textContent = "Спасибо! Ваш ответ получен.";
+          status.classList.add("rsvp-status--ok");
+          form.reset();
+        } else {
+          status.textContent = data.message || "Ошибка отправки";
+          status.classList.add("rsvp-status--err");
+        }
+      })
+      .catch(function () {
+        status.textContent = "Ошибка сети. Попробуйте ещё раз.";
+        status.classList.add("rsvp-status--err");
+      })
+      .finally(function () {
+        btn.disabled = false;
+      });
   });
 })();
