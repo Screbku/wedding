@@ -6,7 +6,7 @@
   const API_KEY = "4caf1baa-e889-412c-a1a4-fc816dbfe8ed"; // замените на реальный ключ из developer.tech.yandex.ru
   const ZAGS_COORDS = [55.746853, 49.215417];        // Приволжский ЗАГС
   const BANQUET_COORDS = [55.774555, 49.119712]; // Галерея банкетов
-  const CENTER = [55.767, 49.15];
+  const CENTER = [55.7607, 49.1676];
   const ZOOM = 12;
   // =======================
 
@@ -23,7 +23,12 @@
         balloonContent:
           "<strong>Приволжский ЗАГС</strong><br>ул. Рихарда Зорге, 89<br>15:00",
       },
-      { preset: "islands#circleIcon", iconColor: "#8b5e5e" }
+      {
+        iconLayout: "default#image",
+        iconImageHref: "assets/img/zags.svg",
+        iconImageSize: [44, 44],
+        iconImageOffset: [-22, -22],
+      }
     );
 
     const banquetPlacemark = new ymaps.Placemark(
@@ -32,7 +37,12 @@
         balloonContent:
           "<strong>Галерея банкетов</strong><br>ул. Габдуллы Тукая, 91<br>16:30",
       },
-      { preset: "islands#circleIcon", iconColor: "#d4a5a5" }
+      {
+        iconLayout: "default#image",
+        iconImageHref: "assets/img/banquet.svg",
+        iconImageSize: [44, 44],
+        iconImageOffset: [-22, -22],
+      }
     );
 
     map.geoObjects.add(zagsPlacemark);
