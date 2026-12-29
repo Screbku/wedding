@@ -1,18 +1,34 @@
 const audio = document.getElementById('bg-music');
-const cTime = 94;
 
 if (audio) {
-  audio.currentTime = cTime;
+  const startTime = 94;
 
-  audio.play().catch(() => {
+  const setTimeAndPlay = () => {
+    if (audio.readyState >= 1 && audio.currentTime < startTime) {
+      audio.currentTime = startTime;
+    }
+    return audio.play();
+  };
+
+  // Если браузер разрешил автозапуск, но сбросил время на 0 — поправляем при старте
+  audio.addEventListener('play', () => {
+    if (audio.currentTime < startTime) {
+      audio.currentTime = startTime;
+    }
+  }, { once: true });
+
+  setTimeAndPlay().catch(() => {
     const startOnInteraction = () => {
-      if (audio.currentTime < cTime) audio.currentTime = cTime;
-      audio.play();
-      document.removeEventListener('click', startOnInteraction);
-      document.removeEventListener('keydown', startOnInteraction);
+      setTimeAndPlay().then(() => {
+        // Удаляем слушатели только после успешного запуска звука
+        document.removeEventListener('click', startOnInteraction);
+        document.removeEventListener('touchstart', startOnInteraction);
+        document.removeEventListener('keydown', startOnInteraction);
+      }).catch(() => {});
     };
 
     document.addEventListener('click', startOnInteraction);
+    document.addEventListener('touchstart', startOnInteraction, { passive: true });
     document.addEventListener('keydown', startOnInteraction);
   });
 }
