@@ -1,0 +1,49 @@
+/* ===== Палитра ===== */
+.palette-intro {
+  font-size: 1.15rem;
+  margin-bottom: 20px;
+  color: var(--color-text-soft);
+}
+
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 270px;
+  margin: 0 auto;
+
+  /* Запрещаем браузеру менять цвета при форсированной тёмной теме */
+  forced-color-adjust: none;
+  -webkit-forced-color-adjust: none;
+}
+
+.palette-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 60px;
+  flex: 0 0 60px;
+}
+
+.palette-swatch {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-sm);
+
+  /* Гарантируем, что фон не будет переопределён */
+  forced-color-adjust: none;
+  -webkit-forced-color-adjust: none;
+  /* Отключаем любые фильтры/инверсии, если браузер их применяет */
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+.palette-name {
+  font-size: 0.72rem;
+  color: #5c3d3d;
+  text-align: center;
+  line-height: 1.25;
+}

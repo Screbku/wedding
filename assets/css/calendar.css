@@ -1,0 +1,49 @@
+/* ===== Календарь ===== */
+.calendar {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 20px 16px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-lg);
+}
+
+.calendar-month {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: var(--space-md);
+  color: #5c3d3d;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-xs);
+}
+
+.calendar-weekday {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  padding: 6px 0;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-base);
+  border-radius: 50%;
+  color: var(--color-text);
+}
+
+.calendar-day--empty {
+  visibility: hidden;
+}
+
+.calendar-day--highlighted {
+  background: var(--color-accent-soft);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-accent-soft);
+}

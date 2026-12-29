@@ -1,10 +1,120 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-      <meta charset="UTF-8">
-      <title>💞 Приглашение на свадьбу</title>
-  </head>
-  <body>
-    Test
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="color-scheme" content="light">
+  <title>💞 Приглашение на свадьбу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Marck+Script&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/calendar.css">
+  <link rel="stylesheet" href="assets/css/countdown.css">
+  <link rel="stylesheet" href="assets/css/roadmap.css">
+  <link rel="stylesheet" href="assets/css/palette.css">
+  <link rel="stylesheet" href="assets/css/rsvp.css">
+  <link rel="stylesheet" href="assets/css/map.css">
+  <link rel="stylesheet" href="assets/css/envelope.css">
+</head>
+
+<body>
+  <!-- Оверлей-конверт -->
+  <div id="envelope-overlay" class="envelope-overlay" aria-hidden="true">
+    <div class="envelope-flap envelope-flap--top"></div>
+    <div class="envelope-flap envelope-flap--bottom"></div>
+    <div class="envelope-flap envelope-flap--left"></div>
+    <div class="envelope-flap envelope-flap--right"></div>
+    <div class="envelope-seal">♥</div>
+    <div class="envelope-hint">Нажмите, чтобы открыть</div>
+  </div>
+
+  <main class="wedding-page">
+
+    <!-- 1. Заголовок -->
+    <!-- <h1 class="script-title">Приглашение</h1> -->
+
+    <!-- 2. Фоновое изображение -->
+    <div class="hero-image-wrapper">
+      <img src="assets/img/we.jfif" alt="Свадебное приглашение" class="hero-image">
+    </div>
+
+    <!-- 3. Текст приглашения -->
+    <div class="invitation-text">
+      <p>
+        Дорогие гости!
+      </p>
+      <p>
+        С радостью приглашаем вас на нашу свадьбу,<br>
+        которая состоится:
+      </p>
+      <p class="wedding-date">17 апреля 2027</p>
+    </div>
+
+    <!-- 4. Календарь + обратный отсчёт -->
+    <section class="calendar-section">
+      <div id="calendar" class="calendar"></div>
+      <div id="countdown" class="countdown"></div>
+    </section>
+
+    <!-- 5. Программа дня -->
+    <section class="roadmap-section">
+      <div id="roadmap" class="roadmap"></div>
+    </section>
+
+    <!-- 6. Палитра -->
+    <section class="palette-section">
+      <p class="palette-intro">
+        Будем благодарны, если при выборе нарядов на наше торжество вы
+        придержитесь следующей палитры (для джентельменов классический костюм и белая рубашка тоже прекрасно):
+      </p>
+      <div id="palette" class="palette"></div>
+    </section>
+
+    <!-- 7. RSVP -->
+    <!-- <section class="rsvp-section">
+      <p class="rsvp-text">
+        Пожалуйста, подтвердите свое присутствие до 8.04.2027, отписав нам в личные сообщения или заполнив анкету:
+
+      </p>
+      <form id="rsvp-form" class="rsvp-form" method="post" action="api/rsvp.php">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <select name="attending" required>
+          <option value="">Придёте?</option>
+          <option value="yes">Да, буду</option>
+          <option value="no">К сожалению, нет</option>
+        </select>
+        <input type="number" name="guests" min="1" max="10" value="" placeholder="Количество гостей">
+        <textarea name="comment" rows="2" placeholder="Предпочтения по напиткам (необязательно)"></textarea>
+        <button type="submit">Отправить</button>
+      </form>
+      <p id="rsvp-status" class="rsvp-status"></p>
+    </section> -->
+
+    <!-- 8. Карта -->
+    <!-- <section class="map-section">
+            <div id="yandex-map" class="yandex-map"></div>
+        </section> -->
+
+    <p class="wedding-date">С нетерпением ждем встречи!</p>
+    <p class="wedding-date">💜 Данис и Ангелина 💜</p>
+
+  </main>
+
+  <!-- <script>
+        window.WEDDING_MAP_KEY = <?= json_encode($mapKey) ?>;
+    </script> -->
+  <script src="assets/js/calendar.js"></script>
+  <script src="assets/js/countdown.js"></script>
+  <script src="assets/js/roadmap.js"></script>
+  <script src="assets/js/palette.js"></script>
+  <!-- <script src="assets/js/map.js"></script> -->
+  <script src="assets/js/rsvp.js"></script>
+  <script src="assets/js/envelope.js"></script>
+</body>
+
 </html>

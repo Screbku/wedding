@@ -1,0 +1,163 @@
+/* ===== Оверлей-конверт ===== */
+.envelope-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: auto;          /* ловит клики */
+  cursor: pointer;                /* курсор-указатель на десктопе */
+  -webkit-tap-highlight-color: transparent; /* убираем синюю подсветку тапа на iOS */
+  user-select: none;              /* чтобы случайно не выделить текст */
+}
+
+/* После начала открытия клики больше не нужны */
+.envelope-overlay--opening {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* ===== Четыре створки ===== */
+.envelope-flap {
+  position: absolute;
+  background: #d4a5a5;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.12);
+  transition: transform 3s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+  pointer-events: none;           /* клики ловит сам оверлей */
+}
+
+/* Верхняя створка */
+.envelope-flap--top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  transform-origin: top center;
+  transform: translateY(0);
+  background: linear-gradient(180deg, #d4a5a5 0%, #c49090 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Нижняя створка */
+.envelope-flap--bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  transform-origin: bottom center;
+  transform: translateY(0);
+  background: linear-gradient(0deg, #d4a5a5 0%, #c49090 100%);
+  clip-path: polygon(0 100%, 100% 100%, 50% 0);
+}
+
+/* Левая створка */
+.envelope-flap--left {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  transform-origin: left center;
+  transform: translateX(0);
+  background: linear-gradient(90deg, #e8d5d5 0%, #d9c4c4 100%);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* Правая створка */
+.envelope-flap--right {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 50%;
+  transform-origin: right center;
+  transform: translateX(0);
+  background: linear-gradient(270deg, #e8d5d5 0%, #d9c4c4 100%);
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+/* ===== Состояние открытия: уводим створки за пределы экрана ===== */
+.envelope-overlay--opening .envelope-flap--top {
+  transform: translateY(-100vh);
+}
+
+.envelope-overlay--opening .envelope-flap--bottom {
+  transform: translateY(100vh);
+}
+
+.envelope-overlay--opening .envelope-flap--left {
+  transform: translateX(-100vw);
+}
+
+.envelope-overlay--opening .envelope-flap--right {
+  transform: translateX(100vw);
+}
+
+/* ===== Печать в центре ===== */
+.envelope-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #8b5e5e;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  z-index: 10;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  pointer-events: none;
+}
+
+.envelope-overlay--opening .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+}
+
+/* ===== Подсказка "нажмите" ===== */
+.envelope-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-family: var(--font-script);
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  animation: envelope-hint-pulse 1.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 1;
+
+  white-space: nowrap;
+  max-width: 90vw;
+  text-align: center;
+}
+
+/* При клике — мгновенно скрываем, без перехода и без пульсации */
+.envelope-overlay--opening .envelope-hint {
+  opacity: 0;
+  animation: none;
+  transition: none;
+}
+
+@keyframes envelope-hint-pulse {
+  0%, 100% { transform: translateX(-50%) scale(1);    opacity: 0.85; }
+  50%      { transform: translateX(-50%) scale(1.08); opacity: 1;    }
+}
+
+/* ===== Блокировка скролла ===== */
+body.envelope-locked {
+  overflow: hidden;
+}
+
+/* ===== Доступность ===== */
+@media (prefers-reduced-motion: reduce) {
+  .envelope-overlay {
+    display: none;
+  }
+}

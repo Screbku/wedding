@@ -1,0 +1,15 @@
+/* ===== Страница ===== */
+.wedding-page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* ===== Секции ===== */
+.calendar-section { margin-bottom: 40px; }
+.roadmap-section  { margin-bottom: 40px; }
+.palette-section  { margin-bottom: 36px; }
+.rsvp-section     { margin-bottom: 36px; }
+.map-section      { margin-bottom: 20px; }

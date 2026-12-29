@@ -1,0 +1,57 @@
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== CSS-переменные ===== */
+:root {
+  /* Цвета */
+  --color-bg: #faf7f5;
+  --color-surface: #ffffff;
+  --color-text: #3e2c2c;
+  --color-text-soft: #4a3535;
+  --color-text-muted: #9b7e7e;
+  --color-accent: #8b5e5e;
+  --color-accent-soft: #d4a5a5;
+  --color-accent-hover: #c49090;
+  --color-border: #e0cfcf;
+  --color-divider: #d9c4c4;
+  --color-line: #e8d5d5;
+  --color-ok: #5a8a5a;
+  --color-err: #b55;
+
+  /* Типографика */
+  --font-script: "Caveat", "Marck Script", "Pacifico", cursive;
+  --font-size-base: 1rem;
+
+  /* Радиусы и тени */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  /* Отступы */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  color-scheme: light;   /* говорим браузеру: страница только светлая */
+}
+
+html {
+  color-scheme: light;
+}
+
+/* ===== Базовые стили ===== */
+body {
+  color-scheme: light;
+  background: var(--color-bg);
+  font-family: var(--font-script);
+  color: var(--color-text);
+  line-height: 1.6;
+}
